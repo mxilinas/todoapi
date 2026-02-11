@@ -1,0 +1,102 @@
+## Problem Statement
+
+Use a Flask application to create an API that has endpoints for GET, POST, PUT, and DELETE.
+Use and in-memory database/data-store as a python variable that get wiped when the server refreshes.
+Use flask blueprint to split the application into parts. I'll probably need a blueprint for each of the CRUD operations and the data-store.
+Connect to a database using SQLAlchemy. Implement migrations and models.
+
+### Bonus Tasks
+- Authentication with JSON tokens.
+- Implement error handlers for specific failure types.
+- Deploy.
+
+---
+
+## My App
+
+I need to come up with an app idea that utilizes all this functionality.
+
+After some thinking, I decided on a simple to-do list app since I'm on a time crunch. I chose this idea because it is the simplest app that uses all the functionality specified in the problem statement.
+
+### What is the client doing?
+
+The client sends requests to the server:
+
+- Register and log in
+- Create, update, view, and delete tasks.
+
+What temporary info is stored the on the server?
+
+- active_tokens = {}
+- request_count = 0
+
+What information is stored in the database?
+
+1. User
+    - id
+    - username
+    - password_hash
+
+2. Task
+    - id
+    - title
+    - completed?
+    - user_id
+    - created_at
+
+### Authentication
+
+When the user logs in they receive a JSON token from the server. After that they need to provide that token to authenticate requests.
+
+### Error Handlers
+
+- 400 Bad requests
+- 401 Unauthorized
+- 404 no tasks found
+
+### API
+
+1. GET
+    - get all user's tasks
+2. POST
+    - create user
+    - create tasks
+3. PUT
+    - update task
+4. DELETE
+    - delete task
+
+---
+
+## Research
+
+### Authentication
+
+
+### CRUD and Endpoints
+
+Q: What is an API endpoint?
+A: A specific URL available to the user that provides some functionality. Requests or information from the user -> endpoint -> server
+Defines a route where the requests are sent to.
+HTTP protocol: GET, POST, PUT (modify resources), DELETE
+A specific route for each operation (I can use one blueprint each)
+The user sends requests and parameters
+The server provides a response and status code.
+
+### Blueprints
+
+an app: Initialize an application object and load blueprints.
+
+blueprints are just sub-modules for the app.
+
+### SQL Alchemy
+
+https://flask-identity.readthedocs.io/en/stable/quickstart.html#basic-sqlalchemy-application
+
+#### Models
+
+Defines a python object and database metadata about tables in the database.
+
+#### Migrations
+
+
