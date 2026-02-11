@@ -12,6 +12,38 @@
 
 ---
 
+## Todo
+
+- [x] Initialize a flask app
+
+- [x] Setup database
+
+- [x] Define Database Models
+    - [x] User
+    - [x] Task
+
+- [x] Define user API endpoints
+    - [x] register (POST)
+    - [x] delete (DELETE)
+
+- [x] Define task API endpoints
+    - [x] get tasks for user (GET)
+    - [x] create (POST)
+    - [x] complete (PUT)
+    - [x] delete (DELETE)
+
+- [] Split into blueprints
+
+- [] Database Migrations
+
+- [] Authentication
+
+- [] Error Handlers
+
+- [] Deploy CI/CD
+
+---
+
 ## My App
 
 I need to come up with an app idea that utilizes all this functionality.
@@ -57,15 +89,15 @@ When the user logs in they receive a JSON token from the server. After that they
 ### API
 
 1. GET
-    - get all user's tasks
+    - [x] get all user's tasks
 2. POST
-    - create/register user
-    - create tasks
+    - [x] create/register user
+    - [x] create tasks
 3. PUT
-    - update task
+    - [x] complete task
 4. DELETE
-    - delete task
-    - delete users
+    - [x] delete task
+    - [x] delete users
 
 ---
 

@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, update
 from sqlalchemy.orm import DeclarativeBase, relationship
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -29,15 +29,15 @@ class User(db.Model):
 class Task(db.Model):
     __tablename__ = "tasks"
     title: Mapped[str] = mapped_column(unique=True)
-    completed: Mapped[bool] = mapped_column()
+    completed: Mapped[bool] = mapped_column(default=False)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
 
 with app.app_context(): db.create_all() # Create tables
 
 # Define API endpoints
 
-## Users
-
+## User Endpoints
+ 
 @app.route("/api/users", methods=["GET"])
 def get_registered_users():
     '''
@@ -81,3 +81,59 @@ def delete_user(user_id):
     db.session.delete(user)
     db.session.commit()
     return jsonify({"message" : "user deleted"})
+
+## Task endpoints
+
+@app.route("/api/tasks/", methods=["POST"])
+def add_task(name, user_id):
+    '''
+    Add a new task for the given user.
+    Expects: { user_id: "3", title : "myTask" }
+    '''
+    data = request.get_json()
+
+    if not data or "title" not in data:
+        return jsonify({"error": "title is required"}), 400
+
+    if db.session.execute(db.select(Task).filter_by(title=data["title"])).first():
+        return jsonify({"error": "title must be unique"}), 400
+
+    # TODO: Require authentication from that user.
+
+    new_task = Task(
+        title=data["title"],
+        user_id=int(data["user_id"])
+    )
+
+    db.session.add(new_task)
+    db.session.commit()
+
+    return jsonify({"id": new_task.id, "title": new_task.title}), 201
+
+@app.route("/api/tasks/", methods=["DELETE"])
+def delete_task(task_id):
+    # TODO: Require user authentication.
+    task = db.get_or_404(Task, task_id)
+    db.session.delete(task)
+    db.session.commit()
+    return jsonify({"message" : "task deleted"})
+
+@app.route("/api/tasks/", methods=["PUT"])
+def complete_task(task_id):
+    '''
+    Mark the given task as completed.
+    Request: { task_id : "3" }
+    '''
+    task = db.get_or_404(Task, task_id)
+
+    # TODO: Require user authentication.
+
+    db.session.execute((
+        update(Task)
+        .where(Task.id == task_id)
+        .values(completed=True)
+    ))
+
+    db.session.commit()
+
+    return jsonify({"message" : "task deleted"})
