@@ -1,14 +1,14 @@
 ## Problem Statement
 
-Use a Flask application to create an API that has endpoints for GET, POST, PUT, and DELETE.
-Use and in-memory database/data-store as a python variable that get wiped when the server refreshes.
-Use flask blueprint to split the application into parts. I'll probably need a blueprint for each of the CRUD operations and the data-store.
-Connect to a database using SQLAlchemy. Implement migrations and models.
+1. Create a Flask application to create an API that has endpoints for GET, POST, PUT, and DELETE.
+2. Use and in-memory database/data-store as a python variable that get wiped when the server refreshes.
+3. Use flask blueprint to split the application into parts. I'll probably need a blueprint for each of the CRUD operations and the data-store.
+4. Connect to a database using SQLAlchemy. Implement migrations and models.
 
 ### Bonus Tasks
 - Authentication with JSON tokens.
-- Implement error handlers for specific failure types.
-- Deploy.
+- Implement error handlers for specific failure types in the web app.
+- Deploy CI/CD with github actions.
 
 ---
 
@@ -59,12 +59,13 @@ When the user logs in they receive a JSON token from the server. After that they
 1. GET
     - get all user's tasks
 2. POST
-    - create user
+    - create/register user
     - create tasks
 3. PUT
     - update task
 4. DELETE
     - delete task
+    - delete users
 
 ---
 
@@ -72,6 +73,7 @@ When the user logs in they receive a JSON token from the server. After that they
 
 ### Authentication
 
+Use Json tokens flask-identity
 
 ### CRUD and Endpoints
 
@@ -99,4 +101,6 @@ Defines a python object and database metadata about tables in the database.
 
 #### Migrations
 
+#### CD/CI
 
+Deployment and implementation with Github actions.
