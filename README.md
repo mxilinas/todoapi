@@ -104,6 +104,7 @@ When the user logs in they receive a JSON token from the server. After that they
 ## Research
 
 ### Authentication
+https://flask-jwt.readthedocs.io/en/latest/
 
 Use Json tokens flask-identity
 
