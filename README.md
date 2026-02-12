@@ -1,3 +1,45 @@
+# Backend Project
+
+## Quick start
+
+```bash
+git clone todoapi
+cd todoapi
+
+python3 -m venv venv
+source venv/bin/activate      # On Linux/Mac
+venv\Scripts\activate         # On Windows
+pip install -r requirements.txt
+
+export SECRET_KEY="your-secret-key"
+
+flask db init        # only first time
+flask db migrate -m "Initial migration"
+flask db upgrade
+
+flask run
+```
+
+Test the api
+
+```bash
+curl -X POST http://127.0.0.1:5000/api/auth/register \
+     -H "Content-Type: application/json" \
+     -d '{"username": "michael", "password": "mypass12345"}'
+```
+
+```bash
+curl -X POST http://127.0.0.1:5000/api/auth/login \
+     -H "Content-Type: application/json" \
+     -d '{"username": "michael", "password": "mypass12345"}'
+```
+
+```bash
+curl -X GET http://127.0.0.1:5000/api/users/me \
+     -H "Authorization: Bearer <access_token>"
+```
+
+
 ## Problem Statement
 
 1. Create a Flask application to create an API that has endpoints that use GET, POST, PUT, and DELETE.
@@ -36,7 +78,7 @@
 
 - [x] Authentication
 
-- [] Database Migrations
+- [x] Database Migrations
 
 - [] Error Handlers
 
@@ -105,8 +147,7 @@ When the user logs in they receive a JSON token from the server. After that they
 
 ### Authentication
 https://flask-jwt.readthedocs.io/en/latest/
-
-Use Json tokens flask-identity
+Use Json tokens to authenticate users.
 
 ### CRUD and Endpoints
 
@@ -133,6 +174,8 @@ https://flask-identity.readthedocs.io/en/stable/quickstart.html#basic-sqlalchemy
 Defines a python object and database metadata about tables in the database.
 
 #### Migrations
+
+Allows you to change your database schema without losing data.
 
 #### CD/CI
 

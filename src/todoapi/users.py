@@ -38,4 +38,4 @@ def delete_user():
     db.session.delete(user)
     db.session.commit()
 
-    return jsonify({"message": "user deleted"})
+    return jsonify({"message": "user deleted"}), 200
