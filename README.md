@@ -1,9 +1,9 @@
 ## Problem Statement
 
-1. Create a Flask application to create an API that has endpoints for GET, POST, PUT, and DELETE.
-2. Use and in-memory database/data-store as a python variable that get wiped when the server refreshes.
-3. Use flask blueprint to split the application into parts. I'll probably need a blueprint for each of the CRUD operations and the data-store.
-4. Connect to a database using SQLAlchemy. Implement migrations and models.
+1. Create a Flask application to create an API that has endpoints that use GET, POST, PUT, and DELETE.
+2. Use and in-memory database/data-store as a python variable that is wiped when the server refreshes.
+3. Use flask blueprints to segment the API.
+4. Connect to a database using SQLAlchemy. Implement models and migrations.
 
 ### Bonus Tasks
 - Authentication with JSON tokens.
@@ -32,11 +32,11 @@
     - [x] complete (PUT)
     - [x] delete (DELETE)
 
-- [] Split into blueprints
+- [x] Split into blueprints
+
+- [x] Authentication
 
 - [] Database Migrations
-
-- [] Authentication
 
 - [] Error Handlers
 
