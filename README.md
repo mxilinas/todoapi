@@ -1,26 +1,45 @@
-# Backend Project
+# Backend Development Project
 
 ## Quick start
 
-```bash
-git clone todoapi
-cd todoapi
+Clone the repository
 
+```bash
+git clone https://github.com/mxilinas/todoapi
+cd todoapi
+```
+
+Create a virtual environment and install dependencies
+
+```bash
 python3 -m venv venv
 source venv/bin/activate      # On Linux/Mac
 venv\Scripts\activate         # On Windows
 pip install -r requirements.txt
-
-export SECRET_KEY="your-secret-key"
-
-flask db init        # only first time
-flask db migrate -m "Initial migration"
-flask db upgrade
-
-flask run
 ```
 
-Test the api
+Export your secret key (optional)
+
+```bash
+export SECRET_KEY="your-secret-key"
+```
+
+Run
+
+```bash
+python3 -m flask --app src/todoapi:create_app run
+```
+
+Run the tests
+
+```bash
+cd src
+pytest
+```
+
+### Test the API
+
+Register a new user
 
 ```bash
 curl -X POST http://127.0.0.1:5000/api/auth/register \
@@ -28,17 +47,42 @@ curl -X POST http://127.0.0.1:5000/api/auth/register \
      -d '{"username": "michael", "password": "mypass12345"}'
 ```
 
+Login and save authentication token
+
 ```bash
 curl -X POST http://127.0.0.1:5000/api/auth/login \
      -H "Content-Type: application/json" \
      -d '{"username": "michael", "password": "mypass12345"}'
 ```
 
+Add a task
+
+```bash
+curl -X POST http://127.0.0.1:5000/api/tasks/me \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <access_token>" \
+     -d '{"title": "Buy milk"}'
+```
+
+Mark it as complete
+
+```bash
+curl -X PUT http://127.0.0.1:5000/api/tasks/me \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <access_token>" \
+     -d '{"task_id": 1}'
+```
+
+Get user info
+
 ```bash
 curl -X GET http://127.0.0.1:5000/api/users/me \
      -H "Authorization: Bearer <access_token>"
 ```
 
+Check the test cases for examples on how to 
+- Delete todo items
+- Delete users
 
 ## Problem Statement
 
@@ -122,9 +166,10 @@ What information is stored in the database?
 
 When the user logs in they receive a JSON token from the server. After that they need to provide that token to authenticate requests.
 
-### Error Handlers
+### Errors
 
 - 400 Bad requests
+- 200/201 Ok
 - 401 Unauthorized
 - 404 no tasks found
 
